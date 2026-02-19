@@ -6,10 +6,6 @@ const User = require('./models/User');
 const app = express();
 app.use(express.json());
 
-// CONNECT DB
-mongoose.connect(process.env.MONGO_DB_URI)
-  .then(() => console.log("MongoDB connected"))
-  .catch(err => console.error("DB Error:", err));
 
 // TEST ROUTE
 app.get('/', (req, res) => {
@@ -75,6 +71,11 @@ app.delete('/api/users/:id', async (req, res) => {
   await User.findByIdAndDelete(req.params.id);
   res.json({ message: "Deleted" });
 });
+
+
+mongoose.connect(process.env.MONGO_DB_URI)
+  .then(() => console.log("MongoDB connected"))
+  .catch(err => console.error("DB Error:", err));
 
 // START SERVER
 app.listen(process.env.PORT, () => {
